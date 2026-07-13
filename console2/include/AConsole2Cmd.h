@@ -9,8 +9,6 @@ class AConsole2;
 
 using namespace std;
 
-// Component Log Tag
-static const char logConsole2Tag[] = "Console";
 
 enum CONSOLE2_KEY_ACTION {
 	CTRL_C = 3,         /* Ctrl-c */
@@ -28,6 +26,9 @@ class AConsole2Cmd {
     friend class AConsole2;
 
 public:
+
+    constexpr static const char* logTAG{"Console"};
+
     /**
      * @brief Возвращает указатель на приватную структуру консольной команды.
      *
@@ -77,7 +78,7 @@ protected:
     // Функция обратного вызова команды для сопряжения с библиотекой esp_console
     static int exec_func_cb(void *context, int argc, char** argv) {
         AConsole2Cmd *cmd = (AConsole2Cmd*) context;
-        ESP_LOGD(logConsole2Tag, "Run CLI command: %s", cmd->_console_cmd.command);
+        ESP_LOGD(AConsole2Cmd::logTAG, "Run CLI command: %s", cmd->_console_cmd.command);
         return cmd->exec_func_cb(argc, argv);
     };
 

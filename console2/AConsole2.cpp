@@ -31,7 +31,7 @@ esp_err_t AConsole2::initialize(void)
 
     result = init_periph();
     if (result) {
-        ESP_LOGE(logConsole2Tag, "Failed to initialize console peripherals!");
+        ESP_LOGE(AConsole2Cmd::logTAG, "Failed to initialize console peripherals!");
         goto end_init;
     }
 
@@ -41,7 +41,7 @@ esp_err_t AConsole2::initialize(void)
     setup_prompt(CONSOLE2_PROMPT_PREFIX ">");
 
     conStatus = CONSOLE_STATUS_INITIALIZED;
-    ESP_LOGD(logConsole2Tag, "Console2 component initialized");
+    ESP_LOGD(AConsole2Cmd::logTAG, "Console2 component initialized");
 
     // Строка приветствия в консоли
 #ifdef CONFIG_CONSOLE2_PRESSENTER_MSG
@@ -63,7 +63,7 @@ void AConsole2::registerCommand(AConsole2Cmd &command)
     }
 
     cmdList.push_back(&command);
-    ESP_LOGI(logConsole2Tag, "Register console command: %s", command._console_cmd.command);
+    ESP_LOGI(AConsole2Cmd::logTAG, "Register console command: %s", command._console_cmd.command);
 }
 
 void AConsole2::unregisterCommand(AConsole2Cmd &command) noexcept
@@ -78,7 +78,7 @@ void AConsole2::unregisterCommand(AConsole2Cmd &command) noexcept
         ++it;
     }
 
-    ESP_LOGI(logConsole2Tag, "Unregister console command: %s", command._console_cmd.command);
+    ESP_LOGI(AConsole2Cmd::logTAG, "Unregister console command: %s", command._console_cmd.command);
 }
 
 const vector<const AConsole2Cmd *> &AConsole2::getCommandList(void) noexcept
@@ -97,7 +97,7 @@ esp_err_t AConsole2::run(void)
 
     if (conStatus == CONSOLE_STATUS_NOT_INITIALIZED) {
         result = ESP_ERR_NOT_ALLOWED;
-        ESP_LOGW(logConsole2Tag, "Run failed. Console2 must be initilized before!");
+        ESP_LOGW(AConsole2Cmd::logTAG, "Run failed. Console2 must be initilized before!");
         goto err_run_exit;
     } else if (conStatus == CONSOLE_STATUS_RUNNED) {
         goto good_run_exit;
@@ -111,7 +111,7 @@ esp_err_t AConsole2::run(void)
     goto good_run_exit; 
     
 err_run_exit:
-    ESP_LOGE(logConsole2Tag, "Error: %d. Failed to run console!", result);
+    ESP_LOGE(AConsole2Cmd::logTAG, "Error: %d. Failed to run console!", result);
 
 good_run_exit:
     xSemaphoreGive(hSem);
@@ -140,30 +140,30 @@ esp_err_t AConsole2::stop(void) noexcept
     goto good_stop_exit; 
 
 err_stop_exit:
-    ESP_LOGE(logConsole2Tag, "Error: %d. Failed to stop console!", result);
+    ESP_LOGE(AConsole2Cmd::logTAG, "Error: %d. Failed to stop console!", result);
 
 good_stop_exit:
     xSemaphoreGive(hSem);
     return result;
 }
 
-const char *AConsole2::getMsgHelp2EnterConsole(void)
-{
-    static const char* msg = "Press <ENTER> to enter command line interface.\n\r";
-    return msg;
-}
+// const char *AConsole2::getMsgHelp2EnterConsole(void)
+// {
+//     static const char* msg = "Press <ENTER> to enter command line interface.\n\r";
+//     return msg;
+// }
 
-const char *AConsole2::getMsgStandartGreeting(void)
-{
-    static const char* msg = "\n"
-            CONFIG_CONSOLE2_GREETINGS_MESSAGE "\n \
-Type 'help' to get the list of commands.\n \
-Use <UP>/<DOWN> arrows to navigate through command history.\n \
-Press <TAB> when typing command name to auto-complete. \n \
-Type 'exit' to terminate the console environment.\n";
+// const char *AConsole2::getMsgStandartGreeting(void)
+// {
+//     static const char* msg = "\n"
+//             CONFIG_CONSOLE2_GREETINGS_MESSAGE "\n \
+// Type 'help' to get the list of commands.\n \
+// Use <UP>/<DOWN> arrows to navigate through command history.\n \
+// Press <TAB> when typing command name to auto-complete. \n \
+// Type 'exit' to terminate the console environment.\n";
 
-    return msg;
-}
+//     return msg;
+// }
 
 const char *AConsole2::setup_prompt(const char *prompt_str)
 {

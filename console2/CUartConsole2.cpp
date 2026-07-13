@@ -37,7 +37,7 @@ void CUartConsole2::_vConsole2Task(void *pvParameters)
     /* Console Task Initializer */
     err = pConsole->_init_console_library();
     if (err) {
-        ESP_LOGE(logConsole2Tag, "Failed to initialize console library!");
+        ESP_LOGE(logTAG, "Failed to initialize console library!");
         goto err_task_exit;
     } 
 
@@ -78,6 +78,8 @@ On Windows, try using Windows Terminal or Putty instead.\n");
             continue;
         }
 
+        xSemaphoreTake(pConsole->hSem, portMAX_DELAY);
+
         /* Add the command to the history if not empty*/
         if (strlen(line) > 0) {
             linenoiseHistoryAdd(line);
@@ -98,20 +100,21 @@ On Windows, try using Windows Terminal or Putty instead.\n");
             break;
         } else if (err == ESP_OK && ret) {
             printf("Command returned non-zero error code: 0x%x\n", ret);
+            ESP_LOGE(TAG, "Error executing console commands");
         } else if (err != ESP_OK) {
             printf("Internal error: %d\n", err);
         }
 
         /* linenoise allocates line buffer on the heap, so need to free it */
         linenoiseFree(line);
+        xSemaphoreGive(pConsole->hSem);
     }
 
-    xSemaphoreTake(pConsole->hSem, portMAX_DELAY);
     printf("Console terminated.\n");
     pConsole->conStatus = CONSOLE_STATUS_INITIALIZED;
 
 #ifdef CONFIG_CONSOLE2_PRESSENTER_MSG
-   printf("Press <ENTER> to enter command line interface.\n\r");
+   printf(getMsgHelp2EnterConsole());
 #endif
 
 err_task_exit:
@@ -170,7 +173,7 @@ CUartConsole2::CUartConsole2()
 
 esp_err_t CUartConsole2::stop(void) noexcept
 {
-    ESP_LOGW(logConsole2Tag, "Warning! Console stop operation is not supported!");
+    ESP_LOGW(logTAG, "Warning! Console stop operation is not supported!");
     return ESP_ERR_NOT_SUPPORTED;
 }
 
@@ -183,7 +186,7 @@ esp_err_t CUartConsole2::start(void)
 #endif
     
     if (xTaskCreate(_vConsole2Task, "console", CONFIG_CONSOLE2_TASK_HEAP_STACK_SIZE, this, tskIDLE_PRIORITY, &_xTaskHandle) != pdTRUE) {
-        ESP_LOGE(logConsole2Tag, "Error: %d. Failed to run console task", result);
+        ESP_LOGE(logTAG, "Error: %d. Failed to run console task", result);
         result = ESP_FAIL;
     }
     xTaskNotify(_xTaskHandle, 0, eNoAction);
@@ -233,7 +236,7 @@ esp_err_t CUartConsole2::init_periph(void)
 
     /* Enable interrupt to check _start_ command */
     if (_init_n_enable_isr()) {
-        ESP_LOGE(logConsole2Tag, "Error initializing UART interrupt");
+        ESP_LOGE(logTAG, "Error initializing UART interrupt");
     }
 
 #elif defined(CONFIG_ESP_CONSOLE_USB_CDC)

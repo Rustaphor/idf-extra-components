@@ -100,8 +100,16 @@ protected:
     virtual esp_err_t terminate(void) { return ESP_OK; };
 
     // Стандартные статические сообщения (подсказки)
-    static const char* getMsgHelp2EnterConsole(void);
-    static const char* getMsgStandartGreeting(void);
+    constexpr static const char* msgHowToEnterConsole = "Press <ENTER> to enter command line interface.\n\r";
+    constexpr static const char* msgStandartGreetings = "\n"
+            CONFIG_CONSOLE2_GREETINGS_MESSAGE "\n \
+Type 'help' to get the list of commands.\n \
+Use <UP>/<DOWN> arrows to navigate through command history.\n \
+Press <TAB> when typing command name to auto-complete. \n \
+Type 'exit' to terminate the console environment.\n";
+
+    // static const char* getMsgHelp2EnterConsole(void);
+    // static const char* getMsgStandartGreeting(void);
     static const vector<const AConsole2Cmd*>& getCommandList(void) noexcept;
 
     /**
