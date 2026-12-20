@@ -1,6 +1,6 @@
 # Editorial checklist
 
-Use this checklist for articles and notebook Markdown cells. Apply only the rules relevant to the content under review.
+Use this checklist for articles and Markdown content. Apply only the rules relevant to the content under review.
 
 ## Audience and purpose
 
@@ -12,7 +12,7 @@ Use this checklist for articles and notebook Markdown cells. Apply only the rule
 ## Technical accuracy
 
 - Match API, model, method, parameter, field, file, and environment-variable names exactly.
-- Keep prose consistent with the code, sample inputs, outputs, diagrams, and nearby cells.
+- Keep prose consistent with the code, sample inputs, outputs, diagrams, and nearby sections.
 - Check counts, ordered steps, cross-references, defaults, constraints, and stated results.
 - Do not infer a correction when the intended fact is unclear. Preserve the source and flag it for review.
 - Use authoritative sources to verify uncertain product behavior.
@@ -28,12 +28,8 @@ Use this checklist for articles and notebook Markdown cells. Apply only the rule
 - Show expected output only when it helps readers verify success, and keep it consistent with the code.
 - Keep external-service calls and other opt-in behavior clearly labeled.
 
-## Notebook integrity
+## Structure
 
-- Edit Markdown cells only during an editorial pass.
-- Preserve code cells, outputs, execution counts, attachments, cell IDs, cell order, and metadata.
-- Keep notebook JSON valid and avoid whole-file reserialization for a small prose edit.
-- Keep each Markdown cell focused. Split or merge cells only when the structure is genuinely confusing and the request permits it.
 - Use Markdown headings in a logical hierarchy without skipping levels unnecessarily.
 
 ## Prose
@@ -60,7 +56,7 @@ Use this checklist for articles and notebook Markdown cells. Apply only the rule
 ## Links and assets
 
 - Prefer descriptive link text over “here” or a pasted URL.
-- Verify local links, anchors, image paths, and referenced notebook or article paths.
+- Verify local links, anchors, image paths, and referenced file paths.
 - Use stable, authoritative external links when available.
 - Give images meaningful alt text unless they are purely decorative.
 - Keep diagrams, screenshots, captions, and prose consistent.
@@ -70,4 +66,4 @@ Use this checklist for articles and notebook Markdown cells. Apply only the rule
 - Read each edited passage in context, not only as an isolated diff hunk.
 - Confirm no factual meaning, literal value, condition, negation, or uncertainty changed unintentionally.
 - Confirm all repository-defined P0 issues are fixed.
-- Run the notebook structural validator for changed notebooks and inspect the final diff for unintended changes.
+- Inspect the final diff for unintended changes.
