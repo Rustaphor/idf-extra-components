@@ -1,0 +1,4 @@
+dependencies:
+  espressif/webui:
+    version: "*"
+    override_path: "../../"

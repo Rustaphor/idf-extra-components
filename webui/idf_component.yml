@@ -1,0 +1,9 @@
+## IDF Component Manager Manifest File
+version: "1.0.0~1"
+description: WebUI simble C++ library for ESP-IDF
+url: https://github.com/Rustaphor/idf-extra-components/tree/main/webui
+issues: "https://github.com/Rustaphor/idf-extra-components/issues"
+dependencies:
+  idf:
+    version: ">=5.1"
+
