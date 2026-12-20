@@ -1,0 +1,22 @@
+{
+	"name": "ESP-IDF QEMU",
+	"image": "espressif/idf",
+	"workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"terminal.integrated.defaultProfile.linux": "bash",
+				"idf.gitPath": "/usr/bin/git",
+          		"idf.customExtraPaths": "",
+          		"idf.toolsPath": "/opt/esp",
+          		"idf.showOnboardingOnInit": false,
+          		"extensions.ignoreRecommendations": true
+			},
+			"extensions": [
+				"espressif.esp-idf-extension",
+				"espressif.esp-idf-web"
+			]
+		}
+	},
+	"runArgs": ["--privileged"]
+}

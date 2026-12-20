@@ -4,7 +4,7 @@
 .LSOverride
 
 # Directory metadata
-# .vscode
+.vscode
 
 # Temporary files
 *~
