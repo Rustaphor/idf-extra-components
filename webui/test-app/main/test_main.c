@@ -11,8 +11,6 @@
 #include "unity_test_utils_memory.h"
 
 
-extern "C" {
-
 void setUp(void)
 {
     unity_utils_record_free_mem();
@@ -30,4 +28,3 @@ void app_main(void)
     unity_run_menu();
 }
 
-}

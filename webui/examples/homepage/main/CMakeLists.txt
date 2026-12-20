@@ -1,3 +1,3 @@
-idf_component_register(SRCS "touch_matrix_example_main.c"
+idf_component_register(SRCS "hello_world.c"
                     INCLUDE_DIRS "."
-                    PRIV_REQUIRES webui)
+                    PRIV_REQUIRES spi_flash webui)

@@ -3,4 +3,4 @@ dependencies:
     version: ">=5.1"
   espressif/webui:
     version: '*'
-    override_path: '../../'
+    override_path: '../../../'

@@ -7,8 +7,8 @@
 #     set(ldfragments common.lf soc.lf)
 # endif()
 
-set(srcs "src/esp_err_to_name.c")
+set(srcs "")
 
 idf_component_register(SRCS "${srcs}"
-                        INCLUDE_DIRS include
+                        INCLUDE_DIRS "include"
                         PRIV_REQUIRES "")
