@@ -1,7 +1,8 @@
 {
-	"name": "ESP-IDF QEMU",
+	"name": "ESP-IDF Docker Container",
 	"image": "espressif/idf",
-	"workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+	"workspaceMount": "source=${localWorkspaceFolder},target=/home/mycomponents,type=bind,consistency=cached",
+	"workspaceFolder": "/home/mycomponents",
 	"customizations": {
 		"vscode": {
 			"settings": {
@@ -10,11 +11,19 @@
           		"idf.customExtraPaths": "",
           		"idf.toolsPath": "/opt/esp",
           		"idf.showOnboardingOnInit": false,
-          		"extensions.ignoreRecommendations": true
+          		"extensions.ignoreRecommendations": true,
+				"[markdown]": {
+    			    "editor.formatOnSave": true,
+        			"editor.codeActionsOnSave": {
+            			"source.fixAll.markdownlint": "always"
+        			}
+    			}
 			},
 			"extensions": [
 				"espressif.esp-idf-extension",
-				"espressif.esp-idf-web"
+				"espressif.esp-idf-web",
+				"yzhang.markdown-all-in-one",
+				"streetsidesoftware.code-spell-checker-russian"
 			]
 		}
 	},
