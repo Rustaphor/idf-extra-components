@@ -89,14 +89,7 @@ idf.py -p <PORT> flash monitor
 
 ```bash
 # Run container with workspace mounted
-docker run --rm -it -v ${PWD}:/home/mycomponents -w /home/mycomponents/<component-name>/test-apps/<mytest-app> -e HOME=/tmp espressif/idf
-```
-
-**Using Dev Container CLI:**
-
-```bash
-# At the start of each new terminal run script
-source /opt/esp/idf/export.sh
+docker run --rm -t -v ${PWD}:/home/mycomponents -w /home/mycomponents/<component-name>/test-apps/<mytest-app> -e HOME=/tmp espressif/idf
 ```
 
 ### Option B: ESP-IDF locally
