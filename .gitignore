@@ -43,6 +43,7 @@ sdkconfig.ci*
 managed_components/
 # If ESP-IDF tools are installed/referenced locally to the project
 .espressif/
+off_repo_sample/
 
 # CMake generated files
 CMakeCache.txt
@@ -82,5 +83,6 @@ Desktop.ini
 
 # AI generated files
 *.gpt
+.claude/
 memory/
 MEMORY.md
